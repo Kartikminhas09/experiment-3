@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  <style>
+  *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: underline;
+    color: purple;
+}
+
+.wrapper{
+    overflow-x: hidden;
+    overflow-y: hidden;
+    width: 100%;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 70px 490px 60px;
+    grid-template-areas: 
+    "header header"
+    "sidebar content"
+    "footer footer";
+}
+
+.header{
+    grid-area: header;
+    background-color: #4caf50;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar{
+    grid-area: sidebar;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+.content{
+    grid-area: content;
+    padding: 20px;
+}
+
+.footer{
+    grid-area: footer;
+    background-color: #4caf50;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    
+    
+}
+
+a{
+    cursor: pointer;
+}
+
+.sidebar-menu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+  </style>
+
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <div class="header">
+                <h2>Admin Dashboard</h2>
+                <div>
+                    <input type="checkbox" id="toggle">
+                    <label for="toggle" class="toggle-label">Dark Mode</label>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                   <ul class="sidebar-menu">
+                  <li><a href="#">Home</a></li> 
+                  <li><a href="#">Users</a></li> 
+                  <li><a href="#">Settings</a></li>  
+                </ul>
+ 
+                
+            </div>
+
+            <div class="content">
+                <h2>Welcome, Admin!</h2><br>
+                <p>This is the main content area.Add charts,tables or reports here</p>
+            </div>
+
+            <div class="footer">
+                <p>&copy; 2025 Admin Panel</p>
+            </div>
+        </div>
+    </div>
+    <script>
+    const toggle = document.getElementById('toggle');
+const header = document.querySelector('.header');
+const footer = document.querySelector('.footer');
+const content = document.querySelector('.content');
+const sidebar = document.querySelector('.sidebar');
+const sidebarItems = document.querySelectorAll('.sidebar-menu li a');
+
+toggle.addEventListener('change', function () {
+    if (this.checked) {
+        header.style.backgroundColor = '#333';  
+        footer.style.backgroundColor = '#333';
+        content.style.backgroundColor = 'rgb(26, 26, 26)';
+        content.style.color = 'white';
+        sidebar.style.backgroundColor = 'grey';
+        sidebarItems.forEach(item => item.style.color = 'white');
+    } else {
+        header.style.backgroundColor = '#4caf50';  
+        footer.style.backgroundColor = '#4caf50';
+        content.style.backgroundColor = 'white';
+        content.style.color = 'black';
+        sidebar.style.backgroundColor = 'lightgrey';
+        sidebarItems.forEach(item => item.style.color = 'black');
+    }
+});
+
+
+    </script>
+    
+</body>
+</html>
